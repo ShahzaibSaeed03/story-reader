@@ -1,0 +1,351 @@
+/* ===== Theme tokens (tweak freely) ===== */
+:host {
+  --border: #cfcfcf;
+  --border-soft: #e7e7e7;
+  --text: #2d2d2d;
+  --muted: #6b6b6b;
+  --bg: #ffffff;
+  --panel: #ffffff;
+  --input-bg: #f6f7f8;
+  --brand-soft: #e8e8e8;
+  --shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  --radius: 10px;
+  --radius-sm: 6px;
+  --ring: 0 0 0 3px rgba(56, 132, 255, 0.25);
+}
+
+/* === Font override (must be last) === */
+:host ::ng-deep .content,
+:host ::ng-deep .content-duplicate {
+  font-size: var(--fs, 24px) !important;
+  line-height: var(--lh, 1.35) !important;
+}
+
+:host ::ng-deep .content *,
+:host ::ng-deep .content-duplicate * {
+  font-size: inherit !important;
+  line-height: inherit !important;
+}
+
+
+/* Box sizing + font smoothing */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  height: 100%;
+  margin: 0;
+  color: var(--text);
+  line-height: 1.4;
+  overflow-y: hidden !important;
+  /* ⬅ no page vertical scroll */
+  background: #fafafa;
+}
+
+/* Main wrapper becomes a full-viewport flex column */
+.main-wrapper {
+  /* height: 100vh; */
+  /* ⬅ exactly viewport height */
+  max-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2px;
+  overflow: hidden;
+  /* ⬅ contain internals */
+  background: #fafafa;
+}
+
+/* Box fills the wrapper and manages internal layout */
+.box {
+  width: 100%;
+  max-width: 700px;
+  height: 55%;
+  /* ⬅ take all available vertical space */
+  display: flex;
+  /* ⬅ column layout inside */
+  flex-direction: column;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 16px;
+  background-color: var(--panel);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  /* ⬅ prevent internal overflow */
+}
+
+/* Controls stack naturally; keep gaps tight and responsive */
+.time-layout {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.sub-field {
+  display: flex;
+  width: 60%;
+  max-width: 100%;
+  flex-direction: column;
+  margin-bottom: 12px;
+  gap: 10px;
+}
+
+/* Rows */
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 6px;
+  ;
+  /* ⬅ smaller vertical rhythm on small screens */
+  flex-wrap: wrap;
+  /* ⬅ allow wrapping to save height */
+}
+
+/* Labels */
+.label-text {
+  width: 170px;
+  text-align: right;
+  font-weight: 600;
+  color: var(--muted);
+  font-size: 14px;
+  letter-spacing: .2px;
+}
+
+/* Inputs */
+/* ==== Inputs (mint boxes) ==== */
+input[type="text"],
+input[type="number"],
+input[type="file"] {
+  height: 28px;
+  padding: 2px 8px;
+  border: 1px solid #b8c7a8;
+  /* olive border */
+  background: #eef6e9;
+  /* light mint fill */
+  color: #8aa353;
+  box-shadow: inset 0 1px 0 #f8fbf6;
+  font-size: 15px;
+}
+
+input[type="text"] {
+  width: 48% !important;
+}
+
+/* top long field */
+input {
+  width: 48% !important;
+
+}
+
+/* second row file box */
+input[type="number"] {
+  width: 80px;
+  text-align: right;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+input[type="file"]:focus {
+  outline: none;
+  border-color: #3884ff;
+  box-shadow: var(--ring);
+  background: #fff;
+}
+
+/* Section headings */
+.section-heading {
+  margin: 4px 0 8px;
+  /* ⬅ tighter */
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: .3px;
+}
+
+/* Buttons */
+.upload-btn {
+  padding: 8px 14px;
+  background: var(--brand-soft);
+  border: 1px solid #b8c7d4;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform .06s ease, box-shadow .15s ease, background-color .15s ease;
+  color: #4a6ea5;
+}
+
+.upload-btn:hover {
+  transform: translateY(-1px);
+}
+
+.upload-btn:active {
+  transform: translateY(0);
+}
+
+.start-btn,
+.stop-btn {
+  background-color: #f0f0f0;
+  color: var(--text);
+  font-weight: 700;
+  padding: 10px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.04);
+  cursor: pointer;
+  transition: transform .06s ease, box-shadow .15s ease, border-color .15s ease;
+  min-width: 80px;
+}
+
+.start-btn {
+  color: #8bd96d;
+  border-color: #bcd7c3;
+  background: #e8e8e8;
+}
+
+.stop-btn {
+  color: #f80915;
+  border-color: #e0bdbd;
+  background: #e8e8e8;
+}
+
+.start-btn:hover, .stop-btn:hover {
+  transform: translateY(-1px);
+}
+
+.start-btn:active, .stop-btn:active {
+  transform: translateY(0);
+}
+
+.button-set {
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  margin-left: 30px;
+}
+
+/* ===== Stage / viewport takes remaining space (no page overflow) ===== */
+.scroll-combined {
+  /* Old: fixed 50vh -> remove */
+  /* height: 50vh; */
+
+  /* ⬅ grow to fill remaining height */
+  position: relative;
+  height: 240px;
+  /* ⬅ allow shrinking to avoid overflow */
+  width: 100%;
+  max-width: 700px;
+  overflow: hidden;
+  /* ⬅ contain internals */
+  background: #fbfbfb;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: clamp(12px, 2vh, 20px);
+  /* ⬅ responsive padding saves space */
+  box-sizing: border-box;
+  word-wrap: break-word;
+  /* allow wrapping */
+  white-space: normal;
+  /* was: nowrap */
+  word-break: break-word;
+}
+
+/* Content in stage */
+.content {
+  position: absolute;
+  /* take it out of normal flow */
+  top: 0;
+  left: 0;
+  right: 0;
+  font-weight: 700;
+  width: 100%;
+  /* padding: 20px; */
+
+  text-align: center;
+  word-wrap: break-word;
+  /* allow wrapping */
+  white-space: normal;
+  /* was: nowrap */
+  word-break: break-word;
+  /* break very long words/URLs */
+  /* padding: clamp(16px, 4vh, 40px) !important; */
+  mix-blend-mode: multiply;
+  color: white;
+}
+
+
+/* Timer */
+.timer {
+  font-size: clamp(14px, 2vh, 16px);
+  /* ⬅ responsive */
+  font-weight: 800;
+  color: #e74c3c;
+  margin: 8px 0 10px;
+  /* ⬅ tighter */
+  text-align: center;
+}
+
+/* --------- Polished mobile responsiveness --------- */
+@media (max-width: 768px) {
+  .label-text {
+    width: 150px;
+  }
+
+  .button-set {
+    margin-left: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .content {
+    padding: clamp(12px, 4vh, 28px) !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .label-text {
+    width: 100%;
+  }
+
+  input[type="text"], input[type="number"], input[type="file"] {
+    font-size: 16px;
+  }
+
+  .upload-btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .button-set {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .start-btn, .stop-btn {
+    flex: 1;
+    min-width: 140px;
+  }
+
+  .content {
+    padding: clamp(10px, 4vh, 20px) !important;
+  }
+}
+
+/* Make every child inherit the container’s font-size */

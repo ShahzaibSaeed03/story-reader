@@ -1,0 +1,52 @@
+body {
+  background: #fff;
+  display: flex;
+  justify-content: center;
+  margin-top: 100px;
+}
+
+.container {
+  position: relative;
+  width: 600px;
+  height: 80px;
+  overflow: hidden;
+  border: 2px solid #ccc;
+}
+
+.text {
+  position: absolute;
+  top: 25px;
+  font-size: 24px;
+  font-weight: bold;
+  white-space: nowrap;
+  mix-blend-mode: multiply; /* Mezcla los colores al cruzarse */
+  opacity: 0.8;
+}
+
+.blue {
+  color: rgba(0, 0, 255, 0.363);
+  animation: moveRight 20s linear infinite alternate;
+}
+
+.red {
+  color: rgba(255, 238, 0, 0.411);
+  animation: moveLeft 20s linear infinite alternate;
+}
+
+@keyframes moveRight {
+  0% {
+    left: 0;
+  }
+  100% {
+    left: calc(100% - 200px); /* Ajustar según el ancho del texto */
+  }
+}
+
+@keyframes moveLeft {
+  0% {
+    left: calc(100% - 200px); /* Ajustar según el ancho del texto */
+  }
+  100% {
+    left: 0;
+  }
+}
